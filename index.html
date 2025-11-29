@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Review System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f9fa;
+            color: #222;
+        }
+
+        /* Navbar -------------------------------- */
+        nav {
+            width: 100%;
+            padding: 15px 30px;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff5e00;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            padding: 8px 15px;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: #ff5e00;
+        }
+
+        /* Hero Section -------------------------- */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #ff8d48, #ff5c00);
+            color: white;
+        }
+        .hero h1 {
+            font-size: 40px;
+            font-weight: bold;
+        }
+        .hero p {
+            margin-top: 10px;
+            font-size: 18px;
+            opacity: .9;
+        }
+
+        /* CTA Buttons --------------------------- */
+        .buttons {
+            margin-top: 30px;
+        }
+        .buttons a {
+            text-decoration: none;
+            padding: 12px 25px;
+            background: white;
+            color: #ff5c00;
+            margin: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .buttons a:hover {
+            background: #ffe2d1;
+        }
+
+        /* Features Section ----------------------- */
+        .features {
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .features h2 {
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #ff5c00;
+        }
+
+        /* Footer -------------------------------- */
+        footer {
+            margin-top: 40px;
+            background: #111;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">🍽️ Food Review System</div>
+        <div>
+            <a href="login.html">Admin Login</a>
+            <a href="#features">Features</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Smart Food Rating & Review System</h1>
+        <p>Hostel Mess • College Canteen • Hotels • Restaurants</p>
+
+        <div class="buttons">
+            <a href="login.html">Admin Login</a>
+            <a href="scan.html">Scan QR</a>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <h2>Why Use This System?</h2>
+
+        <div class="feature-grid">
+
+            <div class="card">
+                <h3>📅 Daily Menu Update</h3>
+                <p>Admin easily add/update food menu day-wise & time-wise.</p>
+            </div>
+
+            <div class="card">
+                <h3>🔗 QR Code System</h3>
+                <p>Customer scan QR and instantly view menu & give review.</p>
+            </div>
+
+            <div class="card">
+                <h3>⭐ Rating & Reviews</h3>
+                <p>Each food item can be rated with reviews & suggestions.</p>
+            </div>
+
+            <div class="card">
+                <h3>📊 Feedback Analytics</h3>
+                <p>Admin sees which food is most loved or needs improvement.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2025 Food Review System — Made for Hostels, Hotels & Canteens
+    </footer>
+
+</body>
+</html>

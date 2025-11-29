@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Login — Food Review System</title>
+  <style>
+    :root{
+      --accent: #ff5c00;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --error: #dc2626;
+    }
+    *{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .container{
+      width:100%;
+      max-width:420px;
+      background:var(--card);
+      border-radius:14px;
+      box-shadow: 0 10px 30px rgba(16,24,40,0.08);
+      padding:28px;
+      border: 1px solid rgba(16,24,40,0.04);
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .logo{
+      font-size:22px;
+      color:var(--accent);
+      font-weight:700;
+    }
+    .subtitle{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    h1{
+      margin: 8px 0 18px 0;
+      font-size:20px;
+      color:#111827;
+    }
+
+    form{ display:block; gap:12px; }
+    .field{
+      margin-bottom:12px;
+    }
+    label{
+      display:block;
+      font-size:13px;
+      margin-bottom:6px;
+      color:#374151;
+    }
+
+    input[type="text"], input[type="password"]{
+      width:100%;
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid rgba(15,23,42,0.06);
+      outline: none;
+      font-size:15px;
+      background:#fbfbfb;
+    }
+    input[type="text"]:focus, input[type="password"]:focus{
+      box-shadow:0 0 0 4px rgba(255,92,0,0.06);
+      border-color:rgba(255,92,0,0.14);
+    }
+
+    .row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:12px 14px;
+      background:var(--accent);
+      color:white;
+      border-radius:10px;
+      border:none;
+      font-weight:600;
+      cursor:pointer;
+      width:100%;
+      font-size:15px;
+    }
+    .btn:active{transform:translateY(1px)}
+
+    .secondary{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(255,92,0,0.12);
+    }
+
+    .small{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .helper{
+      margin-top:10px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .error{
+      color:var(--error);
+      font-size:13px;
+      margin-top:8px;
+    }
+
+    .controls{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin:12px 0 18px;
+    }
+
+    .checkbox{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .showpass{
+      background:transparent;
+      border:none;
+      color:var(--accent);
+      cursor:pointer;
+      font-weight:600;
+      font-size:13px;
+    }
+
+    .meta{
+      margin-top:16px;
+      font-size:13px;
+      color:var(--muted);
+      text-align:center;
+    }
+
+    /* Responsive */
+    @media (max-width:420px){
+      .container{ padding:20px; border-radius:12px; }
+      h1{ font-size:18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container" role="main" aria-labelledby="login-heading">
+    <div class="brand">
+      <div class="logo">🍽️ FoodReview</div>
+      <div class="subtitle">Admin Portal</div>
+    </div>
+
+    <h1 id="login-heading">Admin Login</h1>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="admission">Outlet No.</label>
+        <input id="admission" name="admission" type="text" inputmode="numeric" maxlength="12"
+               placeholder="Exactly 12 characters (eg. 202510010001)" aria-describedby="adHelp" required />
+        <div id="adHelp" class="small">Enter the 12-character admission number provided by college.</div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password (Registered mobile)</label>
+        <div class="row">
+          <input id="password" name="password" type="password" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required />
+          <button type="button" id="togglePass" class="showpass" aria-label="Show password">Show</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="checkbox">
+          <input id="remember" type="checkbox" /> <span>Remember me</span>
+        </label>
+        <a href="#" class="small" id="forgotLink">Forgot?</a>
+      </div>
+
+      <div id="errorMsg" class="error" aria-live="polite" style="display:none"></div>
+
+      <button id="loginBtn" class="btn"  type="submit">Log in</button>
+
+      <div style="height:8px"></div>
+
+      
+
+      <p class="meta">After successful login you will be redirected to the Admin Dashboard.</p>
+    </form>
+
+   
+
+  </main>
+
+  
+</body>
+</html>

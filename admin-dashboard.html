@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard — Food Review System</title>
+
+  <!-- QR lib -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+  <style>
+    :root{
+      --accent:#ff5c00;
+      --bg:#f6f7f9;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --danger:#dc2626;
+    }
+    *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;}
+    body{margin:0;background:var(--bg);color:#111;min-height:100vh;}
+    header{background:white;padding:14px 18px;box-shadow:0 2px 10px rgba(0,0,0,0.06);display:flex;justify-content:space-between;align-items:center;gap:12px;}
+    .brand{display:flex;gap:12px;align-items:center;}
+    .logo{font-size:18px;font-weight:700;color:var(--accent);}
+    .small{font-size:13px;color:var(--muted);}
+    .logout{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px 12px;border-radius:8px;cursor:pointer;}
+    main{padding:18px;max-width:1100px;margin:18px auto;display:grid;grid-template-columns:1fr 420px;gap:18px;}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04);}
+    input, textarea, select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(16,24,40,0.06);background:#fbfbfb;font-size:14px;}
+    .time-slots{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+    .slot{padding:10px 12px;border-radius:10px;border:1px solid rgba(16,24,40,0.06);cursor:pointer;}
+    .slot.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+    .items-list{margin-top:10px;display:flex;flex-direction:column;gap:8px;}
+    .item-row{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;border:1px solid rgba(16,24,40,0.04);background:#fff;}
+    .item-row img{width:72px;height:56px;object-fit:cover;border-radius:8px;border:1px solid rgba(0,0,0,0.04);}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:600;}
+    .btn.primary{background:var(--accent);color:#fff;}
+    .btn.ghost{background:transparent;border:1px solid rgba(16,24,40,0.06);}
+    .btn.danger{background:var(--danger);color:#fff;}
+    .qr-preview{display:flex;flex-direction:column;gap:8px;align-items:center;padding:12px;}
+    .qr-preview img{width:200px;height:200px;background:white;padding:8px;border-radius:12px;border:1px solid rgba(0,0,0,0.06);}
+    @media (max-width:980px){ main{grid-template-columns:1fr;padding:12px;} .qr-preview img{width:160px;height:160px;} }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">🍽️ FoodReview</div>
+    <div class="small">Admin Dashboard</div>
+  </div>
+  <div class="row">
+    <div class="small" id="loggedInAs">Admin: —</div>
+    <button class="logout" id="logoutBtn">Logout</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Menu Builder</h2>
+
+    <label>Outlet Name</label>
+    <input id="outletName" placeholder="Hostel Mess / Canteen" />
+
+    <label style="margin-top:12px">Date</label>
+    <input id="menuDate" type="date" />
+
+    <label style="margin-top:12px">Time Slot</label>
+    <div class="time-slots" id="slots">
+      <div class="slot" data-slot="morning">Morning</div>
+      <div class="slot" data-slot="lunch">Lunch</div>
+      <div class="slot" data-slot="evening">Evening</div>
+      <div class="slot" data-slot="night">Night</div>
+      <div class="slot" data-slot="night">Full-Day</div>
+    </div>
+
+    <hr style="margin:14px 0" />
+
+    <h3>Add item</h3>
+    <label>Item name</label>
+    <input id="itemName" placeholder="e.g., Dal Makhani" />
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <select id="itemCat" style="flex:1">
+        <option value="veg">Veg</option>
+        <option value="nonveg">Non-Veg</option>
+        <option value="snack">Snack</option>
+        <option value="drink">Drink</option>
+      </select>
+      <input id="itemPrice" type="number" placeholder="₹" style="width:110px" />
+    </div>
+    <label style="margin-top:8px">Image URL (optional)</label>
+    <input id="itemImg" />
+    <label style="margin-top:8px">Short description (optional)</label>
+    <textarea id="itemDesc" rows="2"></textarea>
+
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn primary" id="addItemBtn">Add</button>
+      <button class="btn ghost" id="clearFormBtn">Clear</button>
+      <button class="btn ghost" id="loadLastBtn">Load Last Menu</button>
+    </div>
+
+    <h3 style="margin-top:12px">Items</h3>
+    <div id="itemsContainer" class="items-list"></div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button class="btn ghost" id="deleteMenuBtn">Delete</button>
+      <button class="btn primary" id="saveMenuBtn">Save</button>
+    </div>
+  </section>
+
+  <aside class="right">
+    <div class="card">
+      <h3>QR Code</h3>
+      <button class="btn primary" id="generateQrBtn">Generate QR</button>
+
+      <div id="qrArea" class="qr-preview" style="display:none;margin-top:12px">
+        <img id="qrImage" alt="QR" />
+        <div class="small" id="publicLink"></div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <a id="downloadQr" class="btn ghost" download="qr.png">Download</a>
+          <button id="printQr" class="btn ghost">Print</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h3>Analytics</h3>
+      <div class="small" id="analyticsArea">No data</div>
+    </div>
+  </aside>
+</main>
+
+<footer style="text-align:center;padding:12px 0" class="small">© 2025 FoodReview</footer>
+
+
+</body>
+</html>

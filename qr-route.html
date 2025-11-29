@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Opening menu…</title>
+  <style>
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:0;background:#fbfbfb;color:#111;display:flex;align-items:center;justify-content:center;height:100vh}
+    .box{background:#fff;padding:22px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.08);max-width:460px;text-align:center}
+    .muted{color:#6b7280;font-size:14px}
+    a.btn{display:inline-block;margin-top:12px;padding:10px 14px;border-radius:10px;background:#ff5c00;color:#fff;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="box" role="status" aria-live="polite">
+    <h2>Opening menu…</h2>
+    <p class="muted" id="msg">Please wait — redirecting to the menu page.</p>
+    <div id="fallback" style="display:none">
+      <p class="muted">If you are not redirected automatically, open this link:</p>
+      <a id="link" class="btn" href="#">Open menu</a>
+    </div>
+  </div>
+
+
+</body>
+</html>
